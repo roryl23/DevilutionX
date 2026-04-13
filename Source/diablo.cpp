@@ -814,6 +814,9 @@ void GameEventHandler(const SDL_Event &event, uint16_t modState)
 			} else if (SDL_GetModState() & SDL_KMOD_CTRL) {
 				if (AutomapActive) {
 					AutomapZoomIn();
+				} else if (!*GetOptions().Graphics.zoom) {
+					GetOptions().Graphics.zoom.SetValue(true);
+					CalcViewportGeometry();
 				}
 			} else {
 				KeymapperPress(MouseScrollUpButton);
@@ -832,6 +835,9 @@ void GameEventHandler(const SDL_Event &event, uint16_t modState)
 			} else if (SDL_GetModState() & SDL_KMOD_CTRL) {
 				if (AutomapActive) {
 					AutomapZoomOut();
+				} else if (*GetOptions().Graphics.zoom) {
+					GetOptions().Graphics.zoom.SetValue(false);
+					CalcViewportGeometry();
 				}
 			} else {
 				KeymapperPress(MouseScrollDownButton);
